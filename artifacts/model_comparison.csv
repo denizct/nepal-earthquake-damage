@@ -1,0 +1,9 @@
+Model,F1-Micro (Acc),F1-Micro Std,F1-Macro,F1-Macro Std,Süre (sn)
+XGBoost,0.7463,0.0009,0.6949,0.002,213.7
+XGBoost (Optuna Tuned),0.7462,0.0011,0.6951,0.0019,541.2
+LightGBM,0.7461,0.0011,0.6949,0.002,1424.8
+Random Forest,0.7446,0.0006,0.6876,0.0013,312.5
+CatBoost,0.7445,0.0012,0.6903,0.0017,230.6
+Logistic Regression,0.7339,0.0004,0.669,0.0009,306.4
+Decision Tree (max_depth=15),0.7183,0.0016,0.6572,0.0032,35.7
+Logistic Regression (Balanced),0.6904,0.0016,0.6627,0.0014,197.7
