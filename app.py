@@ -218,6 +218,13 @@ st.markdown(
         background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(127, 29, 29, 0.40));
         border-left: 6px solid #EF4444;
     }
+    section[data-testid="stSidebar"] a.active-nav {
+    background: #F97316 !important;
+    border-color: #FB923C !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -377,7 +384,7 @@ with st.sidebar:
         <a class="nav-link" href="#on-isleme">4. Ön İşleme & Sızıntısız Pipeline</a>
         <a class="nav-link" href="#modeller">5. Model Yarışı & Optuna</a>
         <a class="nav-link" href="#sonuclar">6. Test, SHAP & Saha Senaryoları</a>
-        <a class="nav-link-live" href="#canli-tahmin">⚡ 7. Canlı Tahmin & Simülatör</a>
+        <a class="nav-link" href="#canli-tahmin">⚡ 7. Canlı Tahmin & Simülatör</a>
         """,
         unsafe_allow_html=True,
     )
@@ -1383,4 +1390,99 @@ st.markdown("---")
 st.caption(
     "YBS 4015 Yapay Zeka • Doç. Dr. Kutan Koruyan • Deniz Can Tokpunar, Teo Can Kocagül, Yağmur Güloğlu • "
     "Veri Kaynağı: DrivenData — Richter's Predictor (2015 Nepal Depremi)"
+)
+import streamlit.components.v1 as components
+
+components.html(
+    """
+<script>
+(function() {
+    const parentWin = window.parent;
+    const parentDoc = parentWin.document;
+
+    if (parentWin.__scrollSpyCleanup) {
+        parentWin.__scrollSpyCleanup();
+    }
+
+    function getPairs() {
+        const links = Array.from(
+            parentDoc.querySelectorAll('section[data-testid="stSidebar"] a[href^="#"]')
+        );
+        return links
+            .map(link => {
+                const id = link.getAttribute('href').slice(1);
+                const el = parentDoc.getElementById(id);
+                return el ? { link, el } : null;
+            })
+            .filter(Boolean);
+    }
+
+    function setActive(activeLink, pairs) {
+        pairs.forEach(({ link }) => link.classList.remove('active-nav'));
+        if (activeLink) activeLink.classList.add('active-nav');
+    }
+
+    function findScrollContainer() {
+        const candidates = [
+            parentDoc.querySelector('[data-testid="stAppViewContainer"]'),
+            parentDoc.querySelector('[data-testid="stMain"]'),
+            parentDoc.querySelector('section.main'),
+            parentDoc.documentElement,
+        ].filter(Boolean);
+
+        for (const c of candidates) {
+            if (c.scrollHeight > c.clientHeight + 20) return c;
+        }
+        return parentDoc.documentElement;
+    }
+
+    function updateActive() {
+        const pairs = getPairs();
+        if (!pairs.length) return;
+
+        const sc = findScrollContainer();
+        const nearBottom = sc.scrollHeight - sc.scrollTop - sc.clientHeight < 60;
+        if (nearBottom) {
+            setActive(pairs[pairs.length - 1].link, pairs);
+            return;
+        }
+
+        let current = pairs[0].link;
+        for (const item of pairs) {
+            if (item.el.getBoundingClientRect().top <= 180) {
+                current = item.link;
+            }
+        }
+        setActive(current, pairs);
+    }
+
+    const targets = [
+        parentWin,
+        parentDoc,
+        parentDoc.querySelector('[data-testid="stAppViewContainer"]'),
+        parentDoc.querySelector('[data-testid="stMain"]'),
+        parentDoc.querySelector('section.main'),
+    ].filter(Boolean);
+
+    targets.forEach(t => t.addEventListener('scroll', updateActive, { passive: true }));
+
+    function onClick(e) {
+        const link = e.target.closest('section[data-testid="stSidebar"] a[href^="#"]');
+        if (!link) return;
+        setActive(link, getPairs());
+        setTimeout(updateActive, 400);
+    }
+    parentDoc.addEventListener('click', onClick);
+
+    parentWin.__scrollSpyCleanup = function() {
+        targets.forEach(t => t.removeEventListener('scroll', updateActive));
+        parentDoc.removeEventListener('click', onClick);
+    };
+
+    updateActive();
+    setTimeout(updateActive, 300);
+})();
+</script>
+""",
+    height=0,
 )
