@@ -4,7 +4,7 @@
 **Eğitmen:** Doç. Dr. Kutan Koruyan  
 **Ekip:** Deniz Can Tokpunar (`2022469171`) • Teo Can Kocagül (`2023469101`) • Yağmur Güloğlu (`2023469161`)
 
-🌐 **Canlı Uygulama (Streamlit Cloud):** [Uygulamayı Aç](https://senin-canli-linkin.streamlit.app)
+🌐 **Canlı Uygulama (Streamlit Cloud):** [Uygulamayı Aç](https://deprem-hasar-tahmini.streamlit.app)
 
 ---
 
